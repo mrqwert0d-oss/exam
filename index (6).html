@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة توليد الامتحانات الذكية - المنهج المصري 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-card: #121216;
+      --bg-input: #18181f;
+      --bg-hover: #22222b;
+      --border-color: #272732;
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(145deg, #121217, #0d0d11);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .brand-title p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .badge-2027 {
+      background: var(--warning-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Sticky Timer Bar */
+    .timer-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: rgba(18, 18, 24, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.3s ease;
+    }
+
+    .timer-bar.warning {
+      border-color: var(--warning);
+    }
+
+    .timer-bar.danger {
+      border-color: var(--danger);
+      animation: pulseBorder 1.2s infinite;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    .timer-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-display {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      direction: ltr;
+      letter-spacing: 1px;
+    }
+
+    .timer-bar.warning .timer-display { color: var(--warning); }
+    .timer-bar.danger .timer-display { color: var(--danger); }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    label span.hint {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    select, input, textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04130d;
+      width: 100%;
+      font-size: 1.05rem;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: #3f3f50;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      background: #2563eb;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* API Key Toggle */
+    .api-settings-toggle {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .api-box {
+      display: none;
+      background: #101015;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .api-box.open {
+      display: block;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #bfdbfe;
+      display: none;
+    }
+
+    .status-note.visible {
+      display: block;
+    }
+
+    /* Loader */
+    .loader-box {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--border-color);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Exam Paper */
+    #examSection {
+      display: none;
+    }
+
+    .exam-header-paper {
+      background: linear-gradient(180deg, #16161d, #111116);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .exam-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .exam-meta-item strong {
+      color: var(--text-primary);
+    }
+
+    .action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Question Cards */
+    .section-banner {
+      background: var(--bg-input);
+      border-right: 4px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      min-width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-top: 2px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 12px 15px;
+      border-radius: 12px;
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: #3f3f52;
+    }
+
+    .option-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      color: #6ee7b7 !important;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-soft) !important;
+      color: #fca5a5 !important;
+    }
+
+    .essay-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 12px;
+      width: 100%;
+      min-height: 75px;
+      font-size: 0.93rem;
+    }
+
+    /* Model Answer Box */
+    .model-answer-box {
+      display: none;
+      margin-top: 14px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+    }
+
+    .model-answer-box.visible {
+      display: block;
+    }
+
+    .model-answer-title {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .model-explanation {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      margin-top: 4px;
+    }
+
+    /* Self Evaluation for Essay Questions */
+    .self-eval-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.3);
+    }
+
+    .self-eval-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .self-eval-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .eval-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      transition: all 0.2s;
+    }
+
+    .eval-btn.active-correct {
+      background: var(--accent);
+      color: #04130d;
+      border-color: var(--accent);
+    }
+
+    .eval-btn.active-review {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* Results Summary Card */
+    .result-card {
+      display: none;
+      background: linear-gradient(145deg, #13131a, #0e0e13);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .text-green { color: var(--accent); }
+    .text-red { color: var(--danger); }
+    .text-amber { color: #fbbf24; }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      #setupSection, .timer-bar, .action-toolbar, .result-card, .self-eval-box, #submitExamBtn {
+        display: none !important;
+      }
+      .app-header, .exam-header-paper, .question-card, .section-banner {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+      }
+      .q-text, .option-btn, .exam-meta-item strong {
+        color: #000000 !important;
+      }
+      .option-btn {
+        background: #f9f9f9 !important;
+        border: 1px solid #dddddd !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="brand-box">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>منصة توليد الامتحانات الذكية</h1>
+          <p>المنهج المصري المطور — العام الدراسي 2026 / 2027</p>
+        </div>
+      </div>
+      <div class="badge-2027">منهج 2027 المعتمد</div>
+    </header>
+
+    <!-- Sticky Timer Bar -->
+    <div id="timerBar" class="timer-bar">
+      <div class="timer-info">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <div>
+          <div style="font-size: 0.78rem; color: var(--text-secondary);">الوقت المتبقي للامتحان</div>
+          <div id="timerDisplay" class="timer-display">10:00</div>
+        </div>
+      </div>
+      <button type="button" id="pauseTimerBtn" class="btn btn-secondary btn-sm">إيقاف مؤقت</button>
+    </div>
+
+    <!-- Setup Section -->
+    <section id="setupSection" class="card">
+      <div class="card-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+          <line x1="1" y1="14" x2="7" y2="14"></line>
+          <line x1="9" y1="8" x2="15" y2="8"></line>
+          <line x1="17" y1="16" x2="23" y2="16"></line>
+        </svg>
+        <span>إعداد مواصفات الورقة الامتحانية (منهج 2027)</span>
+      </div>
+
+      <form id="examForm">
+        <div class="form-grid">
+          <!-- 1. Grade -->
+          <div class="form-group">
+            <label for="gradeSelect">1. الصف الدراسي (منهج 2027)</label>
+            <select id="gradeSelect" required>
+              <option value="الصف الأول الابتدائي 2027">الصف الأول الابتدائي (2027)</option>
+              <option value="الصف الثاني الابتدائي 2027">الصف الثاني الابتدائي (2027)</option>
+              <option value="الصف الثالث الابتدائي 2027">الصف الثالث الابتدائي (2027)</option>
+              <option value="الصف الرابع الابتدائي 2027">الصف الرابع الابتدائي (2027)</option>
+              <option value="الصف الخامس الابتدائي 2027">الصف الخامس الابتدائي (2027)</option>
+              <option value="الصف السادس الابتدائي 2027">الصف السادس الابتدائي (2027)</option>
+              <option value="الصف الأول الإعدادي 2027">الصف الأول الإعدادي (2027)</option>
+              <option value="الصف الثاني الإعدادي 2027">الصف الثاني الإعدادي (2027)</option>
+              <option value="الصف الثالث الإعدادي 2027" selected>الصف الثالث الإعدادي (2027)</option>
+            </select>
+          </div>
+
+          <!-- 2. Subject -->
+          <div class="form-group">
+            <label for="subjectSelect">2. المادة الدراسية</label>
+            <select id="subjectSelect" required></select>
+          </div>
+
+          <!-- 3. Question Count -->
+          <div class="form-group">
+            <label for="questionCountInput">
+              3. عدد الأسئلة
+              <span class="hint">اكتب العدد بنفسك</span>
+            </label>
+            <input type="number" id="questionCountInput" min="1" max="50" value="20" placeholder="مثال: 10 أو 15 أو 20" required />
+          </div>
+
+          <!-- 4. Optional Time -->
+          <div class="form-group">
+            <label for="timeSelect">
+              4. وقت الامتحان
+              <span class="hint">اختياري</span>
+            </label>
+            <select id="timeSelect">
+              <option value="0" selected>بدون وقت (مفتوح)</option>
+              <option value="5">5 دقائق</option>
+              <option value="10">10 دقائق</option>
+              <option value="15">15 دقيقة</option>
+              <option value="20">20 دقيقة</option>
+              <option value="25">25 دقيقة</option>
+              <option value="30">30 دقيقة (نصف ساعة)</option>
+            </select>
+          </div>
+
+          <!-- 5. Lesson / Unit (Optional) -->
+          <div class="form-group full-width">
+            <label for="lessonInput">
+              اسم الوحدة أو الدرس (اختياري)
+              <span class="hint">للتدريب على درس محدد من كتاب 2027</span>
+            </label>
+            <input type="text" id="lessonInput" placeholder="مثال: الوحدة الأولى الدرس الأول (أو اتركه فارغاً لامتحان شامل)" />
+          </div>
+
+          <!-- 6. Exam Specifications -->
+          <div class="form-group full-width">
+            <label for="specsInput">
+              5. مواصفات وتوزيع الأسئلة
+              <span class="hint">مثال: 5 اختياري، 5 صح وغلط، 5 بم تفسر، 5 ما النتائج</span>
+            </label>
+            <textarea id="specsInput" placeholder="مثال: 5 اختياري، 5 صح وغلط، 5 بم تفسر، 5 ما النتائج..." required>5 اختياري، 5 صح وغلط، 5 بم تفسر، 5 ما النتائج</textarea>
+          </div>
+        </div>
+
+        <!-- Optional Gemini API Key for live generation on GitHub Pages -->
+        <div class="api-settings-toggle">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+            <button type="button" id="toggleApiBtn" class="btn btn-secondary btn-sm">
+              إعدادات التوليد المباشر بالذكاء الاصطناعي (اختياري)
+            </button>
+            <button type="button" id="resetHistoryBtn" class="btn btn-secondary btn-sm">
+              مسح سجل الأسئلة السابقة لتكرارها
+            </button>
+          </div>
+          <div id="apiBox" class="api-box">
+            <label for="apiKeyInput" style="margin-bottom: 6px;">
+              مفتاح Gemini API (يُحفظ في متصفحك فقط)
+              <span class="hint">يبدأ غالباً بـ AIzaSy...</span>
+            </label>
+            <input type="password" id="apiKeyInput" placeholder="AIzaSy..." dir="ltr" />
+            <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 6px;">
+              يستخدم المفتاح لتوليد أسئلة متنوعة ومطابقة لتوزيع المواصفات (اختياري، صح وخطأ، بما تفسر، ما النتائج). إذا لم يكن المفتاح صالحاً أو حدث خطأ في الاتصال، سيُنشئ الموقع امتحاناً بالبنك المدمج ويخبرك بالسبب.
+            </p>
+          </div>
+        </div>
+
+        <div id="statusNote" class="status-note"></div>
+
+        <button type="submit" id="generateBtn" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>إنشاء الامتحان الآن</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Loader -->
+    <div id="loaderBox" class="card loader-box">
+      <div class="spinner"></div>
+      <h3 style="margin-bottom: 6px;">جاري إعداد الورقة الامتحانية وفق منهج 2027...</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">يتم الآن توزيع الأسئلة حسب المواصفات وتجنب الأسئلة المكررة</p>
+    </div>
+
+    <!-- Exam Output Section -->
+    <section id="examSection">
+      <!-- Results Card (Shown after submit) -->
+      <div id="resultCard" class="result-card">
+        <h2 style="font-size: 1.3rem; font-weight: 800;">نتيجة تصحيح الامتحان</h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+          راجع إجاباتك ونموذج الإجابة المعتمد لمنهج 2027 في الأسفل
+        </p>
+
+        <div class="action-toolbar" style="justify-content: center; margin-top: 14px;">
+          <button type="button" id="retryBtn" class="btn btn-secondary btn-sm">إعادة المحاولة</button>
+          <button type="button" id="newExamTopBtn" class="btn btn-blue btn-sm">إنشاء امتحان جديد</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">الدرجة النهائية</div>
+            <div id="statScore" class="stat-value text-amber">0 من 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">النسبة المئوية</div>
+            <div id="statPercent" class="stat-value text-green">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">إجابات صحيحة</div>
+            <div id="statCorrect" class="stat-value text-green">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">تحتاج مراجعة / خطأ</div>
+            <div id="statWrong" class="stat-value text-red">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Paper Header -->
+      <div class="exam-header-paper">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <span class="badge-2027" style="display: inline-block; margin-bottom: 8px;">امتحان تدريبي — منهج 2027</span>
+            <h2 id="paperTitle" style="font-size: 1.25rem; font-weight: 800;">امتحان مادة الدراسات الاجتماعية</h2>
+          </div>
+          <button type="button" id="backToSetupBtn" class="btn btn-secondary btn-sm">تعديل المواصفات</button>
+        </div>
+
+        <div class="exam-meta-grid">
+          <div class="exam-meta-item">الصف: <strong id="metaGrade">-</strong></div>
+          <div class="exam-meta-item">المادة: <strong id="metaSubject">-</strong></div>
+          <div class="exam-meta-item">عدد الأسئلة: <strong id="metaCount">-</strong></div>
+          <div class="exam-meta-item">الزمن: <strong id="metaTime">-</strong></div>
+        </div>
+
+        <div id="examSourceNote" class="status-note visible" style="margin-top: 12px;"></div>
+
+        <div class="action-toolbar">
+          <button type="button" id="toggleAnswersBtn" class="btn btn-secondary btn-sm">إظهار نموذج الإجابة</button>
+          <button type="button" id="copyExamBtn" class="btn btn-secondary btn-sm">نسخ الامتحان</button>
+          <button type="button" id="printExamBtn" class="btn btn-secondary btn-sm">طباعة / حفظ PDF</button>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer"></div>
+
+      <!-- Submit Exam Button -->
+      <button type="button" id="submitExamBtn" class="btn btn-primary" style="margin-top: 16px;">
+        تسليم الامتحان وتصحيح الإجابات
+      </button>
+    </section>
+  </div>
+
+  <script>
+    const SUBJECTS_BY_GRADE = {
+      primaryLower: [
+        "اللغة العربية (منهج 2027)",
+        "الرياضيات (منهج 2027)",
+        "اللغة الإنجليزية - Connect 2027",
+        "التربية الدينية الإسلامية",
+        "التربية الدينية المسيحية",
+        "اكتشف (متعدد التخصصات)"
+      ],
+      primaryUpper: [
+        "اللغة العربية (منهج 2027)",
+        "الرياضيات (منهج 2027)",
+        "العلوم (منهج 2027 المطور)",
+        "الدراسات الاجتماعية (منهج 2027)",
+        "اللغة الإنجليزية - Connect 2027",
+        "تكنولوجيا المعلومات والاتصالات (ICT 2027)",
+        "المهارات المهنية",
+        "التربية الدينية الإسلامية",
+        "التربية الدينية المسيحية"
+      ],
+      prep: [
+        "اللغة العربية (منهج 2027)",
+        "الرياضيات (الجبر والهندسة 2027)",
+        "العلوم (منهج 2027 المطور)",
+        "الدراسات الاجتماعية (منهج 2027)",
+        "اللغة الإنجليزية - New Hello 2027",
+        "الكمبيوتر وتكنولوجيا المعلومات (2027)",
+        "التربية الدينية الإسلامية",
+        "التربية الدينية المسيحية",
+        "التربية الفنية"
+      ]
+    };
+
+    // DOM Elements
+    const gradeSelect = document.getElementById('gradeSelect');
+    const subjectSelect = document.getElementById('subjectSelect');
+    const questionCountInput = document.getElementById('questionCountInput');
+    const timeSelect = document.getElementById('timeSelect');
+    const lessonInput = document.getElementById('lessonInput');
+    const specsInput = document.getElementById('specsInput');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const toggleApiBtn = document.getElementById('toggleApiBtn');
+    const resetHistoryBtn = document.getElementById('resetHistoryBtn');
+    const apiBox = document.getElementById('apiBox');
+    const statusNote = document.getElementById('statusNote');
+    const examSourceNote = document.getElementById('examSourceNote');
+
+    const setupSection = document.getElementById('setupSection');
+    const loaderBox = document.getElementById('loaderBox');
+    const examSection = document.getElementById('examSection');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const resultCard = document.getElementById('resultCard');
+    const submitExamBtn = document.getElementById('submitExamBtn');
+    const toggleAnswersBtn = document.getElementById('toggleAnswersBtn');
+
+    const timerBar = document.getElementById('timerBar');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const pauseTimerBtn = document.getElementById('pauseTimerBtn');
+
+    // State
+    let currentQuestions = [];
+    let userAnswers = {};
+    let essayRatings = {};
+    let isSubmitted = false;
+    let showModelAnswers = false;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let isTimerPaused = false;
+
+    const SEEN_STORAGE_KEY = 'egypt_exam_seen_questions_2027';
+
+    function getSeenQuestions() {
+      try {
+        return JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function addSeenQuestions(questions) {
+      try {
+        const seen = new Set(getSeenQuestions());
+        questions.forEach(q => {
+          if (q && q.question) seen.add(normalizeArabic(q.question));
+        });
+        const arr = Array.from(seen).slice(-250);
+        localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(arr));
+      } catch {}
+    }
+
+    resetHistoryBtn.addEventListener('click', () => {
+      localStorage.removeItem(SEEN_STORAGE_KEY);
+      statusNote.textContent = 'تم مسح سجل الأسئلة السابقة؛ يمكن الآن إعادة استخدام أي أسئلة سابقة عند الحاجة.';
+      statusNote.classList.add('visible');
+    });
+
+    // Load saved API key
+    const savedApiKey = localStorage.getItem('egypt_exam_gemini_key');
+    if (savedApiKey) apiKeyInput.value = savedApiKey;
+
+    apiKeyInput.addEventListener('input', () => {
+      localStorage.setItem('egypt_exam_gemini_key', apiKeyInput.value.trim());
+    });
+
+    toggleApiBtn.addEventListener('click', () => {
+      apiBox.classList.toggle('open');
+    });
+
+    function updateSubjectsList() {
+      const grade = gradeSelect.value;
+      let list = SUBJECTS_BY_GRADE.prep;
+      if (grade.includes('الأول الابتدائي') || grade.includes('الثاني الابتدائي') || grade.includes('الثالث الابتدائي')) {
+        list = SUBJECTS_BY_GRADE.primaryLower;
+      } else if (grade.includes('الرابع الابتدائي') || grade.includes('الخامس الابتدائي') || grade.includes('السادس الابتدائي')) {
+        list = SUBJECTS_BY_GRADE.primaryUpper;
+      }
+
+      subjectSelect.innerHTML = '';
+      list.forEach(subj => {
+        const opt = document.createElement('option');
+        opt.value = subj;
+        opt.textContent = subj;
+        subjectSelect.appendChild(opt);
+      });
+    }
+
+    gradeSelect.addEventListener('change', updateSubjectsList);
+    updateSubjectsList();
+
+    // Rich 2027 Question Pools (MCQ, TF, Why/بم تفسر, Results/ما النتائج)
+    const BUILTIN_BANK_2027 = {
+      social_prep3: {
+        mcq: [
+          {
+            question: 'يحد قارة أمريكا الشمالية من جهة الشرق المحيط ....',
+            options: ['الأطلنطي', 'الهادي', 'الهندي', 'القطبي الشمالي'],
+            answer: 'الأطلنطي',
+            explanation: 'تطل قارة أمريكا الشمالية شرقاً على المحيط الأطلنطي وغرباً على المحيط الهادي.'
+          },
+          {
+            question: 'تمتد جبال الأنديز من الشمال إلى الجنوب في غرب قارة ....',
+            options: ['أمريكا الجنوبية', 'أمريكا الشمالية', 'أستراليا', 'أوروبا'],
+            answer: 'أمريكا الجنوبية',
+            explanation: 'تمتد سلاسل جبال الأنديز بمحاذاة الساحل الغربي لقارة أمريكا الجنوبية.'
+          },
+          {
+            question: 'تُعد سهول حوض نهر .... أوسع سهول فيضية في العالم وتقع في أمريكا الجنوبية.',
+            options: ['الأمازون', 'الميسيسيبي', 'نيلسون', 'سانت لورانس'],
+            answer: 'الأمازون',
+            explanation: 'تتميز سهول حوض نهر الأمازون باتساعها الشديد وتنمو بها الغابات الاستوائية.'
+          },
+          {
+            question: 'تُعرف المرتفعات الشرقية في قارة أستراليا بجبال ....',
+            options: ['الحاجز الكبير', 'روكي', 'الأبلاش', 'الألب'],
+            answer: 'الحاجز الكبير',
+            explanation: 'تمتد جبال الحاجز الكبير على طول الساحل الشرقي لقارة أستراليا وتأخذ شكل القوس.'
+          },
+          {
+            question: 'أكبر هضاب قارة أمريكا الجنوبية مساحة وأكثرها ارتفاعاً هضبة ....',
+            options: ['البرازيل', 'جيانا', 'بتاجونيا', 'المكسيك'],
+            answer: 'البرازيل',
+            explanation: 'تقع هضبة البرازيل في شرق القارة وتُعد أكبر هضابها، بينما بتاجونيا أصغرها في الجنوب.'
+          },
+          {
+            question: 'يصب نهر الميسيسيبي في قارة أمريكا الشمالية في ....',
+            options: ['خليج المكسيك', 'خليج هدسن', 'المحيط الهادي', 'بحر لابرادور'],
+            answer: 'خليج المكسيك',
+            explanation: 'تجري سهول نهر الميسيسيبي في وسط أمريكا الشمالية وتصب في خليج المكسيك.'
+          },
+          {
+            question: 'تقع هضبة لابرادور في قارة ....',
+            options: ['أمريكا الشمالية', 'أمريكا الجنوبية', 'أستراليا', 'أوروبا'],
+            answer: 'أمريكا الشمالية',
+            explanation: 'تقع هضبة لابرادور في شمال شرق قارة أمريكا الشمالية.'
+          },
+          {
+            question: 'توجد سهول ميري ودارلنج في قارة ....',
+            options: ['أستراليا', 'أمريكا الشمالية', 'أمريكا الجنوبية', 'أفريقيا'],
+            answer: 'أستراليا',
+            explanation: 'يجري نهرا ميري ودارلنج في جنوب شرق أستراليا ويصبان في الخليج الأسترالي الكبير.'
+          }
+        ],
+        tf: [
+          {
+            question: 'تتميز السهول الساحلية الغربية لقارة أمريكا الجنوبية بالضيق.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'بسبب اقتراب سلاسل جبال الأنديز من ساحل المحيط الهادي.'
+          },
+          {
+            question: 'يصب نهر الميسيسيبي في خليج هدسن شمال قارة أمريكا الشمالية.',
+            options: ['صواب', 'خطأ'],
+            answer: 'خطأ',
+            explanation: 'يصب نهر الميسيسيبي في خليج المكسيك جنوب قارة أمريكا الشمالية.'
+          },
+          {
+            question: 'يسود المظهر الهضبي سطح قارة أستراليا حيث تشغل الهضبة الغربية نحو نصف مساحة القارة.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'تشغل الهضبة الغربية نحو نصف مساحة أستراليا ويتميز معظم سطحها بالاستواء.'
+          },
+          {
+            question: 'تمتد جبال الأبلاش في غرب قارة أمريكا الشمالية.',
+            options: ['صواب', 'خطأ'],
+            answer: 'خطأ',
+            explanation: 'تمتد جبال الأبلاش في شرق قارة أمريكا الشمالية بينما جبال روكي في الغرب.'
+          },
+          {
+            question: 'تقع هضبة بتاجونيا في جنوب قارة أمريكا الجنوبية وهي أصغر من هضبة البرازيل.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'تتميز هضبة بتاجونيا بصغر مساحتها مقارنة بهضبة البرازيل.'
+          },
+          {
+            question: 'تُعد سهول حوض نهر الأمازون أوسع سهول فيضية في العالم.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'تغطي سهول حوض الأمازون مساحة واسعة جداً في أمريكا الجنوبية.'
+          }
+        ],
+        why: [
+          {
+            question: 'بم تفسر: ضيق السهول الساحلية في غرب قارة أمريكا الشمالية؟',
+            answer: 'بسبب اقتراب سلاسل جبال روكي من ساحل المحيط الهادي.',
+            explanation: 'تضيق السهول الساحلية كلما اقتربت الجبال من الساحل.'
+          },
+          {
+            question: 'بم تفسر: ضيق السهول الساحلية الغربية في قارة أمريكا الجنوبية؟',
+            answer: 'بسبب اقتراب جبال الأنديز من ساحل المحيط الهادي غرب القارة.',
+            explanation: 'تمتد جبال الأنديز قريبة جداً من الساحل الغربي.'
+          },
+          {
+            question: 'بم تفسر: اتساع السهول الوسطى في قارة أمريكا الشمالية؟',
+            answer: 'بسبب امتدادها من المحيط القطبي الشمالي شمالاً حتى خليج المكسيك جنوباً وتكوينها بفعل الأنهار.',
+            explanation: 'تتميز السهول الوسطى في أمريكا الشمالية باتساعها الكبير.'
+          },
+          {
+            question: 'بم تفسر: أهمية الأنهار الكبرى في تشكيل السهول الفيضية في قارات العالم الجديد؟',
+            answer: 'لأنها ترسب الطمي والرواسب الخصبة على جانبي مجاريها فتكوّن سهولاً فيضية خصبة.',
+            explanation: 'تُعد السهول الفيضية من أهم أشكال السطح الصالحة للزراعة.'
+          },
+          {
+            question: 'بم تفسر: تنوع مظاهر السطح في قارتي أمريكا الشمالية وأمريكا الجنوبية؟',
+            answer: 'بسبب اتساع مساحة كل قارة وتعدد الجبال والهضاب والسهول بها.',
+            explanation: 'تضم كل قارة سلاسل جبلية وهضاباً متنوعة وسهولاً فيضية وساحلية.'
+          },
+          {
+            question: 'بم تفسر: سيادة المظهر الهضبي على سطح قارة أستراليا؟',
+            answer: 'لأن الهضبة الغربية تشغل نحو نصف مساحة القارة ويغلب الطابع الهضبي على تضاريسها.',
+            explanation: 'تُعد الهضبة الغربية السمة التضاريسية الأبرز في أستراليا.'
+          }
+        ],
+        results: [
+          {
+            question: 'ما النتائج المترتبة على: امتداد جبال الأنديز بمحاذاة الساحل الغربي لأمريكا الجنوبية؟',
+            answer: 'أدى ذلك إلى ضيق السهول الساحلية الغربية المطلة على المحيط الهادي.',
+            explanation: 'على عكس السهول الساحلية الشرقية والشمالية الواسعة.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: جريان نهر الميسيسيبي وروافده في وسط قارة أمريكا الشمالية؟',
+            answer: 'أدى إلى تكوين سهول وسطى واسعة وخصبة تصب في خليج المكسيك.',
+            explanation: 'تشكل الأنهار الكبرى سهولاً فيضية واسعة.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: اتساع حوض نهر الأمازون في قارة أمريكا الجنوبية؟',
+            answer: 'أدى إلى نشأة أوسع سهول فيضية في العالم تمتد نحو المحيط الأطلنطي.',
+            explanation: 'يتميز حوض الأمازون باتساعه الكبير وكثافة الغطاء النباتي به.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: اقتراب جبال الحاجز الكبير من الساحل الشرقي لأستراليا؟',
+            answer: 'أدى إلى ضيق السهول الساحلية الشرقية المطلة على المحيط الهادي.',
+            explanation: 'كلما اقترب الجبل من البحر ضاقت السهول الساحلية.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: وجود جبال وهضاب وسهول متنوعة في قارة أمريكا الشمالية؟',
+            answer: 'أدى إلى تنوع الأشكال التضاريسية والبيئات داخل القارة.',
+            explanation: 'يختلف سطح القارة بين المرتفعات الغربية والشرقية والسهول الوسطى.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: جريان نهري ميري ودارلنج في قارة أستراليا؟',
+            answer: 'أدى إلى تكوين سهول فيضية خصبة تصب في الخليج الأسترالي الكبير.',
+            explanation: 'تُعد سهول ميري ودارلنج من أهم السهول في أستراليا.'
+          }
+        ]
+      },
+      science_prep3: {
+        mcq: [
+          {
+            question: 'وفق منهج العلوم المطور 2027، أي مما يلي يصف التفاعل الكيميائي وصفاً دقيقاً؟',
+            options: [
+              'كسر الروابط في جزيئات المتفاعلات وتكوين روابط جديدة في النواتج',
+              'تغير في الحالة الفيزيائية للمادة دون تغير تركيبها',
+              'ذوبان الملح في الماء لتكوين محلول متجانس',
+              'انصهار الشمع بالتسخين وتحوله إلى سائل'
+            ],
+            answer: 'كسر الروابط في جزيئات المتفاعلات وتكوين روابط جديدة في النواتج',
+            explanation: 'التفاعل الكيميائي يتضمن كسر الروابط القديمة وتكوين روابط جديدة.'
+          },
+          {
+            question: 'عند تسخين أكسيد الزئبق الأحمر فإنه ينحل بالحرارة إلى زئبق فضي ويتصاعد غاز ....',
+            options: ['الأكسجين', 'الهيدروجين', 'ثاني أكسيد الكربون', 'النيتروجين'],
+            answer: 'الأكسجين',
+            explanation: 'تنحل بعض أكاسيد الفلزات بالحرارة إلى الفلز وغاز الأكسجين.'
+          },
+          {
+            question: 'تُقاس شدة التيار الكهربائي المار في موصل بوحدة ....',
+            options: ['الأمبير', 'الفولت', 'الأوم', 'الكولوم'],
+            answer: 'الأمبير',
+            explanation: 'الأمبير هو وحدة قياس شدة التيار الكهربائي.'
+          },
+          {
+            question: 'الجهاز المستخدم لقياس فرق الجهد الكهربائي بين طرفي موصل هو ....',
+            options: ['الفولتميتر', 'الأميتر', 'الأوميتر', 'الريوستات'],
+            answer: 'الفولتميتر',
+            explanation: 'يوصل الفولتميتر على التوازي في الدائرة.'
+          },
+          {
+            question: 'تُقاس المقاومة الكهربائية بوحدة ....',
+            options: ['الأوم', 'الأمبير', 'الفولت', 'الجول'],
+            answer: 'الأوم',
+            explanation: 'الأوم هو وحدة قياس المقاومة الكهربائية.'
+          },
+          {
+            question: 'العامل الحفاز الذي يزيد من سرعة التفاعل الكيميائي يُسمى عامل حفاز ....',
+            options: ['موجب', 'سالب', 'محايد', 'متعادل'],
+            answer: 'موجب',
+            explanation: 'العامل الحفاز الموجب يسرّع التفاعل الكيميائي.'
+          }
+        ],
+        tf: [
+          {
+            question: 'تزداد سرعة التفاعل الكيميائي بزيادة مساحة سطح المواد المتفاعلة المعرضة للتفاعل.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'زيادة مساحة السطح تزيد عدد التصادمات المحتملة بين الجزيئات.'
+          },
+          {
+            question: 'يعمل العامل الحفاز الموجب على خفض سرعة التفاعل الكيميائي.',
+            options: ['صواب', 'خطأ'],
+            answer: 'خطأ',
+            explanation: 'العامل الحفاز الموجب يزيد من سرعة التفاعل الكيميائي.'
+          },
+          {
+            question: 'تتناسب شدة التيار الكهربائي المار في موصل تناسباً طردياً مع فرق الجهد بين طرفيه عند ثبوت درجة الحرارة.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'هذا هو نص قانون أوم.'
+          },
+          {
+            question: 'يُقاس التيار الكهربائي باستخدام جهاز الفولتميتر الموصل على التوالي.',
+            options: ['صواب', 'خطأ'],
+            answer: 'خطأ',
+            explanation: 'يُقاس التيار الكهربائي بجهاز الأميتر الموصل على التوالي.'
+          },
+          {
+            question: 'ترتفع سرعة التفاعل الكيميائي غالباً بارتفاع درجة الحرارة.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'زيادة درجة الحرارة تزيد من سرعة حركة الجزيئات وتصادماتها.'
+          },
+          {
+            question: 'تُقاس كمية الكهرباء بوحدة الكولوم.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'الكولوم هو وحدة قياس كمية الكهرباء.'
+          }
+        ],
+        why: [
+          {
+            question: 'بم تفسر / علل: تفاعل برادة الحديد مع حمض الهيدروكلوريك المخفف أسرع من تفاعل قطعة حديد مساوية لها في الكتلة؟',
+            answer: 'لأن مساحة سطح برادة الحديد المعرضة للتفاعل أكبر من مساحة سطح قطعة الحديد، فتزداد عدد التصادمات.',
+            explanation: 'مساحة السطح عامل مؤثر في سرعة التفاعل.'
+          },
+          {
+            question: 'بم تفسر / علل: استخدام العامل الحفاز في بعض التفاعلات الكيميائية؟',
+            answer: 'لتغيير سرعة التفاعل الكيميائي دون أن يتغير أو يتأثر كيميائياً.',
+            explanation: 'يساعد العامل الحفاز في إنجاز التفاعل بكفاءة.'
+          },
+          {
+            question: 'بم تفسر / علل: زيادة سرعة التفاعل الكيميائي برفع درجة الحرارة؟',
+            answer: 'لزيادة سرعة الجزيئات المتفاعلة وزيادة عدد التصادمات المحتملة بينها في الثانية الواحدة.',
+            explanation: 'الحرارة ترفع الطاقة الحركية للجزيئات.'
+          },
+          {
+            question: 'بم تفسر / علل: توصيل الفولتميتر على التوازي في الدائرة الكهربائية؟',
+            answer: 'لقياس فرق الجهد الكهربائي بين نقطتين أو القوة الدافعة الكهربائية لمصدر.',
+            explanation: 'هذا هو التوصيل الصحيح للفولتميتر.'
+          },
+          {
+            question: 'بم تفسر / علل: اختلاف نشاط الفلزات في متسلسلة النشاط الكيميائي؟',
+            answer: 'لاختلاف ميل ذراتها لفقد إلكترونات التكافؤ وسرعة تفاعلها مع الماء أو الأحماض.',
+            explanation: 'تُرتب الفلزات تنازلياً حسب درجة نشاطها الكيميائي.'
+          },
+          {
+            question: 'بم تفسر / علل: عدم حدوث تفاعل عند إضافة النحاس إلى حمض الهيدروكلوريك المخفف؟',
+            answer: 'لأن النحاس يلي الهيدروجين في متسلسلة النشاط الكيميائي فلا يحل محله.',
+            explanation: 'الفلز الأقل نشاطاً من الهيدروجين لا يحل محله في الحمض المخفف.'
+          }
+        ],
+        results: [
+          {
+            question: 'ما النتائج المترتبة على: إضافة قطعة من البطاطا إلى فوق أكسيد الهيدروجين؟',
+            answer: 'تزداد سرعة تفكك فوق أكسيد الهيدروجين إلى ماء وأكسجين لوجود إنزيم الأوكسيديز كعامل حفاز.',
+            explanation: 'الإنزيم يعمل كعامل حفاز طبيعي.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: زيادة فرق الجهد بين طرفي موصل مع ثبوت المقاومة؟',
+            answer: 'تزداد شدة التيار الكهربائي المار في الموصل وفق قانون أوم.',
+            explanation: 'التناسب طردي بين فرق الجهد وشدة التيار عند ثبوت المقاومة.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: زيادة تركيز المواد المتفاعلة في التفاعل الكيميائي؟',
+            answer: 'تزداد عدد الجزيئات المتفاعلة فتزداد التصادمات وتزداد سرعة التفاعل.',
+            explanation: 'زيادة التركيز ترفع معدل التصادمات.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: غمر شريط من المغنسيوم في محلول كبريتات النحاس الأزرق؟',
+            answer: 'يحل المغنسيوم محل النحاس ويتكون راسب أحمر من النحاس ويزول اللون الأزرق تدريجياً.',
+            explanation: 'لأن المغنسيوم يسبق النحاس في متسلسلة النشاط الكيميائي.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: تسخين أكسيد الزئبق الأحمر في أنبوبة اختبار؟',
+            answer: 'ينحل بالحرارة إلى زئبق فضي اللون ويتصاعد غاز الأكسجين.',
+            explanation: 'تفاعل انحلال حراري.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: زيادة طول سلك المقاومة في دائرة كهربائية؟',
+            answer: 'تزداد المقاومة الكهربائية وتقل شدة التيار المار في الدائرة عند ثبوت الجهد.',
+            explanation: 'تتناسب المقاومة طردياً مع طول السلك.'
+          }
+        ]
+      },
+      general: {
+        mcq: [
+          {
+            question: 'من مهارات التعلم الأساسية في المنهج المصري المطور 2027 ....',
+            options: ['التفكير الناقد وحل المشكلات', 'الحفظ دون فهم', 'إهمال التطبيق العملي', 'الاعتماد على مصدر واحد'],
+            answer: 'التفكير الناقد وحل المشكلات',
+            explanation: 'يركز منهج 2027 على الفهم العميق والتفكير الناقد.'
+          },
+          {
+            question: 'من أفضل وسائل المذاكرة الفعالة قبل الامتحان ....',
+            options: ['حل تدريبات متنوعة ومراجعة الأخطاء', 'السهر الطويل دون راحة', 'قراءة العناوين فقط', 'تأجيل المراجعة لليلة الامتحان'],
+            answer: 'حل تدريبات متنوعة ومراجعة الأخطاء',
+            explanation: 'التطبيق العملي وتصحيح الأخطاء يرسّخ المعلومة.'
+          },
+          {
+            question: 'يساعد تقسيم الدرس إلى عناصر رئيسية على ....',
+            options: ['سهولة الفهم والاستيعاب المنظم', 'زيادة التشتت', 'إطالة وقت المذاكرة بلا فائدة', 'نسيان الأفكار الأساسية'],
+            answer: 'سهولة الفهم والاستيعاب المنظم',
+            explanation: 'تنظيم المعلومات يجعل استرجاعها أسهل.'
+          },
+          {
+            question: 'الهدف الأساسي من الاختبارات التدريبية في منهج 2027 هو ....',
+            options: ['قياس الفهم وتحسين الأداء', 'الرهبة من الامتحان', 'حفظ الأسئلة فقط', 'إضاعة الوقت'],
+            answer: 'قياس الفهم وتحسين الأداء',
+            explanation: 'تساعد الاختبارات على معرفة نقاط القوة والضعف.'
+          },
+          {
+            question: 'عند قراءة سؤال الامتحان يجب أولاً ....',
+            options: ['فهم المطلوب بدقة قبل اختيار الإجابة', 'اختيار أول خيار بسرعة', 'تجاهل الكلمات المفتاحية', 'ترك السؤال دون تفكير'],
+            answer: 'فهم المطلوب بدقة قبل اختيار الإجابة',
+            explanation: 'قراءة السؤال بتمعن تمنع الأخطاء غير المقصودة.'
+          },
+          {
+            question: 'الربط بين المعلومات الدراسية والحياة اليومية يعزز ....',
+            options: ['ترسيخ المفاهيم وتطبيقها', 'صعوبة التذكر', 'الملل أثناء الدراسة', 'العشوائية'],
+            answer: 'ترسيخ المفاهيم وتطبيقها',
+            explanation: 'التطبيق العملي يربط النظرية بالواقع.'
+          }
+        ],
+        tf: [
+          {
+            question: 'يساعد تنظيم الوقت وتقسيم المهام الدراسية على رفع مستوى التحصيل الدراسي.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'التخطيط الجيد يرفع التركيز ويقلل التوتر.'
+          },
+          {
+            question: 'مراجعة الأخطاء بعد حل أي امتحان تقلل من تكرارها مستقبلاً.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'تصحيح الخطأ خطوة أساسية للتقدم.'
+          },
+          {
+            question: 'الفهم أولاً ثم التلخيص يساعد على استذكار الدروس بسهولة.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'الفهم يبني قاعدة قوية للتذكر.'
+          },
+          {
+            question: 'الاعتماد على التخمين دون قراءة السؤال يُعد أسلوباً علمياً سليماً.',
+            options: ['صواب', 'خطأ'],
+            answer: 'خطأ',
+            explanation: 'قراءة السؤال وتحليله أساس الإجابة الصحيحة.'
+          },
+          {
+            question: 'التدريب المستمر على أنماط الأسئلة المختلفة يهيئ الطالب للامتحان.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'تنوع التدريب يرفع الجاهزية.'
+          },
+          {
+            question: 'تدوين الملاحظات المهمة أثناء المذاكرة يسهل المراجعة السريعة.',
+            options: ['صواب', 'خطأ'],
+            answer: 'صواب',
+            explanation: 'الملخصات المختصرة توفر الوقت وقت المراجعة.'
+          }
+        ],
+        why: [
+          {
+            question: 'بم تفسر: أهمية تقسيم وقت المذاكرة إلى فترات منظمة تتخللها فترات راحة قصيرة؟',
+            answer: 'للحفاظ على التركيز والنشاط الذهني وتجنب الإرهاق الذهني.',
+            explanation: 'الراحة القصيرة تجدد الانتباه.'
+          },
+          {
+            question: 'بم تفسر: أهمية مراجعة نموذج الإجابة بعد الانتهاء من حل الاختبار التدريبي؟',
+            answer: 'لاكتشاف نقاط الضعف وتصحيح المفاهيم غير الدقيقة وتثبيت الإجابات الصحيحة.',
+            explanation: 'المراجعة تحول الخطأ إلى فرصة تعلم.'
+          },
+          {
+            question: 'بم تفسر: حرص المنهج المصري المطور 2027 على تنوع أنماط الأسئلة؟',
+            answer: 'لقياس مستويات الفهم والتحليل والتطبيق وليس مجرد الحفظ.',
+            explanation: 'تنوع الأسئلة يختبر مهارات متعددة.'
+          },
+          {
+            question: 'بم تفسر: فائدة تلخيص الدرس في نقاط رئيسية بعد قراءته؟',
+            answer: 'لتسهيل استرجاع المعلومات وتوضيح الروابط بين الأفكار الأساسية.',
+            explanation: 'التلخيص يركز على الفكرة الجوهرية.'
+          },
+          {
+            question: 'بم تفسر: ضرورة قراءة السؤال أكثر من مرة قبل كتابة الإجابة؟',
+            answer: 'لتجنب سوء فهم المطلوب وضمان تغطية جميع عناصر السؤال.',
+            explanation: 'الدقة في قراءة السؤال تمنع إهدار الدرجات.'
+          },
+          {
+            question: 'بم تفسر: أهمية حل الأسئلة المقالية بجانب الأسئلة الموضوعية؟',
+            answer: 'لتنمية قدرة الطالب على التعبير العلمي الواضح وشرح الأسباب والنتائج.',
+            explanation: 'الأسئلة المقالية تقيس عمق الفهم وصياغة الشرح.'
+          }
+        ],
+        results: [
+          {
+            question: 'ما النتائج المترتبة على: الالتزام بجدول مذاكرة يومي منتظم؟',
+            answer: 'أدى إلى تراكم إيجابي للمعلومات وتقليل الضغط قبل الامتحانات وتحسن الدرجات.',
+            explanation: 'الاستمرارية أفضل من المذاكرة المتأخرة المكثفة.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: التدرب المستمر على أسئلة (بم تفسر) و(ما النتائج)؟',
+            answer: 'أدى إلى إتقان الربط بين الأسباب والنتائج وصياغة الإجابات بدقة.',
+            explanation: 'هذه الأسئلة تنمي مهارة التحليل والتعليل.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: إهمال مراجعة الإجابات قبل تسليم ورقة الامتحان؟',
+            answer: 'قد يؤدي إلى الوقوع في أخطاء بسيطة أو إغفال جزء من السؤال.',
+            explanation: 'المراجعة النهائية تحمي من الأخطاء السريعة.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: فهم المفهوم الأساسي قبل حفظ القواعد أو التعريفات؟',
+            answer: 'أدى إلى سرعة التذكر والقدرة على تطبيق المعلومة في مواقف جديدة.',
+            explanation: 'الفهم يسبق الحفظ ويدعمه.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: تحديد وقت محدد لحل التدريبات المنزلية؟',
+            answer: 'أدى إلى تحسين سرعة الأداء وتنظيم الوقت داخل لجنة الامتحان.',
+            explanation: 'التدريب تحت زمن يبني سرعة مناسبة.'
+          },
+          {
+            question: 'ما النتائج المترتبة على: مناقشة الأسئلة الصعبة وتوضيح أسبابها؟',
+            answer: 'أدى إلى إزالة الغموض وترسيخ الفكرة الصحيحة لفترة أطول.',
+            explanation: 'الشرح والتوضيح يعمّقان الفهم.'
+          }
+        ]
+      }
+    };
+
+    // Parse exact counts for mcq, tf, why (بم تفسر), and results (ما النتائج)
+    function parseSpecifications(totalCount, specsText) {
+      const clean = specsText.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+      let mcq = 0, tf = 0, why = 0, results = 0, genericEssay = 0;
+
+      const mcqMatch = clean.match(/(\d+)\s*(?:اختيار|اختياري|اختر|متعدد)/);
+      const tfMatch = clean.match(/(\d+)\s*(?:صح|صواب)/);
+      const whyMatch = clean.match(/(\d+)\s*(?:بم تفسر|بما تفسر|علل)/);
+      const resultsMatch = clean.match(/(\d+)\s*(?:ما النتائج|نتائج)/);
+
+      if (mcqMatch) mcq = parseInt(mcqMatch[1], 10);
+      if (tfMatch) tf = parseInt(tfMatch[1], 10);
+      if (whyMatch) why = parseInt(whyMatch[1], 10);
+      if (resultsMatch) results = parseInt(resultsMatch[1], 10);
+
+      // Check generic essay if neither why nor results was explicitly matched
+      const genericEssayMatches = [...clean.matchAll(/(\d+)\s*(?:مقالي|مقاليه|أكمل|اذكر|وضح|عرف|سؤال مقالي|أسئلة مقالية)/g)];
+      if (genericEssayMatches.length > 0 && why === 0 && results === 0) {
+        genericEssay = genericEssayMatches.reduce((acc, m) => acc + parseInt(m[1], 10), 0);
+      }
+
+      const explicitSum = mcq + tf + why + results + genericEssay;
+      if (explicitSum === 0) {
+        mcq = Math.ceil(totalCount * 0.4);
+        tf = Math.floor(totalCount * 0.25);
+        why = Math.ceil(totalCount * 0.2);
+        results = Math.max(0, totalCount - mcq - tf - why);
+      } else if (explicitSum < totalCount) {
+        mcq += (totalCount - explicitSum);
+      } else if (explicitSum > totalCount) {
+        // Trim from largest buckets down to totalCount while preserving types
+        let excess = explicitSum - totalCount;
+        const buckets = [
+          { key: 'results', val: results },
+          { key: 'why', val: why },
+          { key: 'genericEssay', val: genericEssay },
+          { key: 'tf', val: tf },
+          { key: 'mcq', val: mcq }
+        ];
+        for (const b of buckets) {
+          if (excess <= 0) break;
+          const take = Math.min(b.val, excess);
+          b.val -= take;
+          excess -= take;
+        }
+        results = buckets[0].val;
+        why = buckets[1].val;
+        genericEssay = buckets[2].val;
+        tf = buckets[3].val;
+        mcq = buckets[4].val;
+      }
+
+      return { mcq, tf, why, results, genericEssay };
+    }
+
+    function pickNonRepeating(items, needed, seenSet, usedInExamSet) {
+      const fresh = [];
+      const fallback = [];
+
+      items.forEach(item => {
+        const norm = normalizeArabic(item.question);
+        if (usedInExamSet.has(norm)) return;
+        if (!seenSet.has(norm)) {
+          fresh.push(item);
+        } else {
+          fallback.push(item);
+        }
+      });
+
+      const ordered = [...fresh, ...fallback];
+      const selected = [];
+      for (let i = 0; i < needed; i++) {
+        if (ordered.length > 0) {
+          const chosen = ordered[i % ordered.length];
+          usedInExamSet.add(normalizeArabic(chosen.question));
+          selected.push({ ...chosen });
+        } else {
+          selected.push({
+            question: `سؤال إضافي (${i + 1}) وفق المنهج المصري 2027.`,
+            answer: 'تُكتب الإجابة النموذجية وفق المقرر المعتمد 2027.',
+            explanation: 'راجع نقاط الدرس الأساسية.'
+          });
+        }
+      }
+      return selected;
+    }
+
+    function buildOfflineExam(grade, subject, count, specsText, lesson) {
+      let pool = BUILTIN_BANK_2027.general;
+      if (subject.includes('الدراسات') && grade.includes('الثالث الإعدادي')) {
+        pool = BUILTIN_BANK_2027.social_prep3;
+      } else if (subject.includes('العلوم') && grade.includes('الثالث الإعدادي')) {
+        pool = BUILTIN_BANK_2027.science_prep3;
+      }
+
+      const dist = parseSpecifications(count, specsText);
+      const seenSet = new Set(getSeenQuestions());
+      const usedInExamSet = new Set();
+
+      const mcqItems = pickNonRepeating(pool.mcq, dist.mcq, seenSet, usedInExamSet).map(q => ({
+        type: 'mcq',
+        categoryLabel: 'اختيار من متعدد',
+        ...q
+      }));
+
+      const tfItems = pickNonRepeating(pool.tf, dist.tf, seenSet, usedInExamSet).map(q => ({
+        type: 'tf',
+        categoryLabel: 'صواب وخطأ',
+        ...q
+      }));
+
+      const whyItems = pickNonRepeating(pool.why, dist.why, seenSet, usedInExamSet).map(q => ({
+        type: 'essay',
+        categoryLabel: 'بم تفسر',
+        ...q
+      }));
+
+      const combinedEssayPool = [...pool.why, ...pool.results];
+      const genEssayItems = pickNonRepeating(combinedEssayPool, dist.genericEssay, seenSet, usedInExamSet).map(q => ({
+        type: 'essay',
+        categoryLabel: 'أسئلة مقالية',
+        ...q
+      }));
+
+      const resultsItems = pickNonRepeating(pool.results, dist.results, seenSet, usedInExamSet).map(q => ({
+        type: 'essay',
+        categoryLabel: 'ما النتائج المترتبة',
+        ...q
+      }));
+
+      // Group strictly by type/section so exam sections appear cleanly in order
+      const finalQuestions = [
+        ...mcqItems,
+        ...tfItems,
+        ...whyItems,
+        ...genEssayItems,
+        ...resultsItems
+      ].slice(0, count);
+
+      return finalQuestions;
+    }
+
+    async function generateWithGemini(apiKey, grade, subject, count, specsText, lesson) {
+      const dist = parseSpecifications(count, specsText);
+      const seenList = getSeenQuestions().slice(-40);
+
+      const prompt = `أنت خبير وضع امتحانات بوزارة التربية والتعليم المصرية متخصص حصرياً في المنهج المصري المطور للعام الدراسي 2026 / 2027 (منهج 2027).
+المطلوب: إنشاء امتحان جديد ومختلف غير مكرر، مطابق تماماً لمواصفات وتوزيع الأسئلة التالية:
+- الصف الدراسي: ${grade}
+- المادة الدراسية: ${subject}
+- الوحدة / الدرس المحدد: ${lesson || 'منهج الترم الحالي 2027'}
+- إجمالي عدد الأسئلة المطلوب بالضبط: ${count} سؤالاً.
+- التوزيع المطلوب بدقة:
+  * اختيار من متعدد (mcq): ${dist.mcq} سؤال
+  * صواب وخطأ (tf): ${dist.tf} سؤال
+  * أسئلة "بم تفسر" (essay مع categoryLabel="بم تفسر"): ${dist.why} سؤال
+  * أسئلة "ما النتائج المترتبة" (essay مع categoryLabel="ما النتائج المترتبة"): ${dist.results} سؤال
+  * أسئلة مقالية أخرى (essay مع categoryLabel="أسئلة مقالية"): ${dist.genericEssay} سؤال
+- النص الكامل للمواصفات التي كتبها المستخدم: "${specsText}"
+
+ممنوع تماماً تكرار أي سؤال من هذه القائمة السابقة:
+${JSON.stringify(seenList)}
+
+أخرج النتيجة بصيغة JSON Array فقط بدون أي نص إضافي أو علامات markdown، بحيث يحتوي كل عنصر على:
+{
+  "type": "mcq" | "tf" | "essay",
+  "categoryLabel": "اختيار من متعدد" | "صواب وخطأ" | "بم تفسر" | "ما النتائج المترتبة" | "أسئلة مقالية",
+  "question": "نص السؤال واضحاً ومختلفاً",
+  "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
+  "answer": "الإجابة النموذجية الصحيحة",
+  "explanation": "توضيح مختصر من منهج 2027"
+}`;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.75
+          }
+        })
+      });
+
+      if (!response.ok) {
+        let errMsg = `فشل الاتصال بـ Gemini API (رمز ${response.status})`;
+        try {
+          const errJson = await response.json();
+          if (errJson?.error?.message) errMsg = errJson.error.message;
+        } catch {}
+        throw new Error(errMsg);
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+      if (!jsonMatch) throw new Error('لم يتم استلام قائمة أسئلة بصيغة JSON صحيحة');
+      const parsed = JSON.parse(jsonMatch[0]);
+      if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('قائمة الأسئلة فارغة');
+      return parsed.slice(0, count);
+    }
+
+    // Timer Logic
+    function startTimer(minutes) {
+      clearInterval(timerInterval);
+      if (!minutes || minutes <= 0) {
+        timerBar.style.display = 'none';
+        return;
+      }
+
+      remainingSeconds = minutes * 60;
+      isTimerPaused = false;
+      pauseTimerBtn.textContent = 'إيقاف مؤقت';
+      timerBar.style.display = 'flex';
+      timerBar.classList.remove('warning', 'danger');
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (isTimerPaused || isSubmitted) return;
+        remainingSeconds--;
+        updateTimerDisplay();
+
+        if (remainingSeconds <= 60) {
+          timerBar.classList.remove('warning');
+          timerBar.classList.add('danger');
+        } else if (remainingSeconds <= 180) {
+          timerBar.classList.add('warning');
+        }
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const secs = Math.max(0, remainingSeconds) % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    pauseTimerBtn.addEventListener('click', () => {
+      if (isSubmitted) return;
+      isTimerPaused = !isTimerPaused;
+      pauseTimerBtn.textContent = isTimerPaused ? 'استئناف الوقت' : 'إيقاف مؤقت';
+    });
+
+    // Render Exam Questions
+    function renderExam() {
+      questionsContainer.innerHTML = '';
+      let lastBannerKey = null;
+
+      const defaultSectionTitles = {
+        mcq: 'أولاً: اختر الإجابة الصحيحة مما بين القوسين',
+        tf: 'ثانياً: ضع علامة (صواب) أو (خطأ) أمام العبارات التالية',
+        essay: 'ثالثاً: أجب عن الأسئلة المقالية التالية'
+      };
+
+      currentQuestions.forEach((q, idx) => {
+        const bannerKey = q.categoryLabel || q.type;
+        if (bannerKey !== lastBannerKey) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          if (q.categoryLabel === 'بم تفسر') {
+            banner.textContent = 'أسئلة: بم تفسر ما يأتي';
+          } else if (q.categoryLabel === 'ما النتائج المترتبة') {
+            banner.textContent = 'أسئلة: ما النتائج المترتبة على ما يأتي';
+          } else {
+            banner.textContent = defaultSectionTitles[q.type] || q.categoryLabel || 'أسئلة الامتحان';
+          }
+          questionsContainer.appendChild(banner);
+          lastBannerKey = bannerKey;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${idx}`;
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+        header.innerHTML = `
+          <div class="q-num">${idx + 1}</div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+        `;
+        card.appendChild(header);
+
+        if (q.type === 'mcq' || q.type === 'tf') {
+          const optsList = document.createElement('div');
+          optsList.className = 'options-list';
+          const opts = (q.options && q.options.length) ? q.options : ['صواب', 'خطأ'];
+
+          opts.forEach(optText => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn';
+            btn.textContent = optText;
+
+            if (userAnswers[idx] === optText) {
+              btn.classList.add('selected');
+            }
+
+            if (isSubmitted) {
+              btn.disabled = true;
+              const isCorrectOpt = normalizeArabic(optText) === normalizeArabic(q.answer);
+              const isUserPick = userAnswers[idx] === optText;
+
+              if (isCorrectOpt) {
+                btn.classList.add('correct');
+                btn.innerHTML = `<span>${escapeHtml(optText)}</span><span>✓</span>`;
+              } else if (isUserPick && !isCorrectOpt) {
+                btn.classList.add('wrong');
+                btn.innerHTML = `<span>${escapeHtml(optText)}</span><span>✕</span>`;
+              }
+            } else {
+              btn.addEventListener('click', () => {
+                userAnswers[idx] = optText;
+                renderExam();
+              });
+            }
+
+            optsList.appendChild(btn);
+          });
+
+          card.appendChild(optsList);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.className = 'essay-input';
+          textarea.placeholder = 'اكتب إجابتك هنا...';
+          textarea.value = userAnswers[idx] || '';
+          textarea.disabled = isSubmitted;
+          textarea.addEventListener('input', (e) => {
+            userAnswers[idx] = e.target.value;
+          });
+          card.appendChild(textarea);
+        }
+
+        const ansBox = document.createElement('div');
+        ansBox.className = 'model-answer-box' + ((isSubmitted || showModelAnswers) ? ' visible' : '');
+        ansBox.innerHTML = `
+          <div class="model-answer-title">الإجابة النموذجية: ${escapeHtml(q.answer)}</div>
+          ${q.explanation ? `<div class="model-explanation">توضيح: ${escapeHtml(q.explanation)}</div>` : ''}
+        `;
+
+        if (q.type === 'essay' && isSubmitted) {
+          const currentRating = essayRatings[idx] || 'unrated';
+          const evalDiv = document.createElement('div');
+          evalDiv.className = 'self-eval-box';
+          evalDiv.innerHTML = `
+            <span class="self-eval-label">قارن إجابتك بالإجابة النموذجية وحدد تقييمك:</span>
+            <div class="self-eval-actions">
+              <button type="button" class="eval-btn ${currentRating === 'correct' ? 'active-correct' : ''}" data-idx="${idx}" data-rate="correct">
+                إجابتي صحيحة (+1)
+              </button>
+              <button type="button" class="eval-btn ${currentRating === 'review' ? 'active-review' : ''}" data-idx="${idx}" data-rate="review">
+                تحتاج مراجعة (0)
+              </button>
+            </div>
+          `;
+
+          evalDiv.querySelectorAll('.eval-btn').forEach(b => {
+            b.addEventListener('click', () => {
+              const qIndex = parseInt(b.getAttribute('data-idx'), 10);
+              const rate = b.getAttribute('data-rate');
+              essayRatings[qIndex] = rate;
+              updateScoreSummary();
+              renderExam();
+            });
+          });
+
+          ansBox.appendChild(evalDiv);
+        }
+
+        card.appendChild(ansBox);
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    function updateScoreSummary() {
+      const total = currentQuestions.length;
+      let correctCount = 0;
+
+      currentQuestions.forEach((q, idx) => {
+        if (q.type === 'mcq' || q.type === 'tf') {
+          if (userAnswers[idx] && normalizeArabic(userAnswers[idx]) === normalizeArabic(q.answer)) {
+            correctCount++;
+          }
+        } else {
+          if (essayRatings[idx] === 'correct') {
+            correctCount++;
+          }
+        }
+      });
+
+      const wrongOrReviewCount = total - correctCount;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('statScore').textContent = `${correctCount} من ${total}`;
+      document.getElementById('statPercent').textContent = `${percent}%`;
+      document.getElementById('statCorrect').textContent = `${correctCount}`;
+      document.getElementById('statWrong').textContent = `${wrongOrReviewCount}`;
+    }
+
+    function submitExam(autoByTime = false) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      timerBar.style.display = 'none';
+
+      currentQuestions.forEach((q, idx) => {
+        if (q.type === 'essay') {
+          const text = (userAnswers[idx] || '').trim();
+          essayRatings[idx] = text.length >= 3 ? 'correct' : 'review';
+        }
+      });
+
+      submitExamBtn.style.display = 'none';
+      resultCard.classList.add('visible');
+      updateScoreSummary();
+      renderExam();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (autoByTime) {
+        alert('انتهى وقت الامتحان! تم تسليم إجاباتك وتصحيحها تلقائياً.');
+      }
+    }
+
+    // Form Submit -> Generate Exam
+    document.getElementById('examForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const grade = gradeSelect.value;
+      const subject = subjectSelect.value;
+      const count = Math.max(1, Math.min(50, parseInt(questionCountInput.value, 10) || 10));
+      const minutes = parseInt(timeSelect.value, 10) || 0;
+      const lesson = lessonInput.value.trim();
+      const specs = specsInput.value.trim();
+      const apiKey = apiKeyInput.value.trim();
+
+      userAnswers = {};
+      essayRatings = {};
+      isSubmitted = false;
+      showModelAnswers = false;
+      toggleAnswersBtn.textContent = 'إظهار نموذج الإجابة';
+      resultCard.classList.remove('visible');
+      submitExamBtn.style.display = 'inline-flex';
+      statusNote.classList.remove('visible');
+
+      setupSection.style.display = 'none';
+      examSection.style.display = 'none';
+      loaderBox.style.display = 'block';
+
+      let sourceMessage = '';
+
+      try {
+        if (apiKey) {
+          currentQuestions = await generateWithGemini(apiKey, grade, subject, count, specs, lesson);
+          sourceMessage = 'تم التوليد المباشر عبر Gemini API وتوزيع الأسئلة حسب المواصفات وتجنب التكرار.';
+        } else {
+          await new Promise(r => setTimeout(r, 350));
+          currentQuestions = buildOfflineExam(grade, subject, count, specs, lesson);
+          sourceMessage = 'تم إنشاء الامتحان من بنك الأسئلة المدمج لمنهج 2027 مع توزيع الأنواع حسب المواصفات وتجنب التكرار.';
+        }
+      } catch (err) {
+        currentQuestions = buildOfflineExam(grade, subject, count, specs, lesson);
+        sourceMessage = `تعذر التوليد المباشر عبر المفتاح (${err.message || 'خطأ اتصال'})، لذلك تم إنشاء الامتحان من البنك المدمج لمنهج 2027 مع الالتزام بالتوزيع.`;
+      }
+
+      addSeenQuestions(currentQuestions);
+
+      document.getElementById('paperTitle').textContent = `امتحان ${subject}${lesson ? ' — ' + lesson : ''}`;
+      document.getElementById('metaGrade').textContent = grade;
+      document.getElementById('metaSubject').textContent = subject;
+      document.getElementById('metaCount').textContent = `${currentQuestions.length} سؤال`;
+      document.getElementById('metaTime').textContent = minutes > 0 ? `${minutes} دقيقة` : 'بدون وقت (مفتوح)';
+      examSourceNote.textContent = sourceMessage;
+
+      loaderBox.style.display = 'none';
+      examSection.style.display = 'block';
+      renderExam();
+      startTimer(minutes);
+    });
+
+    submitExamBtn.addEventListener('click', () => submitExam(false));
+
+    toggleAnswersBtn.addEventListener('click', () => {
+      showModelAnswers = !showModelAnswers;
+      toggleAnswersBtn.textContent = showModelAnswers ? 'إخفاء نموذج الإجابة' : 'إظهار نموذج الإجابة';
+      renderExam();
+    });
+
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      userAnswers = {};
+      essayRatings = {};
+      isSubmitted = false;
+      showModelAnswers = false;
+      toggleAnswersBtn.textContent = 'إظهار نموذج الإجابة';
+      resultCard.classList.remove('visible');
+      submitExamBtn.style.display = 'inline-flex';
+      renderExam();
+      const minutes = parseInt(timeSelect.value, 10) || 0;
+      startTimer(minutes);
+    });
+
+    function goBackToSetup() {
+      clearInterval(timerInterval);
+      timerBar.style.display = 'none';
+      examSection.style.display = 'none';
+      setupSection.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('backToSetupBtn').addEventListener('click', goBackToSetup);
+    document.getElementById('newExamTopBtn').addEventListener('click', goBackToSetup);
+
+    document.getElementById('copyExamBtn').addEventListener('click', () => {
+      let text = `${document.getElementById('paperTitle').textContent}
+`;
+      text += `${document.getElementById('metaGrade').textContent} | عدد الأسئلة: ${currentQuestions.length}
+`;
+      text += `====================================
+
+`;
+
+      currentQuestions.forEach((q, i) => {
+        text += `${i + 1}. ${q.question}
+`;
+        if (q.options && q.options.length) {
+          text += `   (${q.options.join(' / ')})
+`;
+        }
+        text += `   [الإجابة: ${q.answer}]
+
+`;
+      });
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyExamBtn');
+        const old = btn.textContent;
+        btn.textContent = 'تم النسخ ✓';
+        setTimeout(() => btn.textContent = old, 2000);
+      });
+    });
+
+    document.getElementById('printExamBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeArabic(str) {
+      return String(str || '')
+        .trim()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ');
+    }
+  </script>
+</body>
+</html>
